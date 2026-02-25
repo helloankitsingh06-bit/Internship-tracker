@@ -1,0 +1,21 @@
+<div class="box">
+  <h1>Register</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <input formControlName="name" placeholder="Name" />
+    <input formControlName="email" placeholder="Email" />
+    <input formControlName="password" placeholder="Password" type="password" />
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating...' : 'Create Account' }}
+    </button>
+  </form>
+
+  <p class="msg ok" *ngIf="successMsg">{{ successMsg }}</p>
+  <p class="msg err" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <p class="link">
+    Already have an account?
+    <a routerLink="/login">Login</a>
+  </p>
+</div>

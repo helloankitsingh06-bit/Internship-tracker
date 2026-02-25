@@ -1,0 +1,19 @@
+<div class="box">
+  <h1>Login</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <input formControlName="email" placeholder="Email" />
+    <input formControlName="password" placeholder="Password" type="password" />
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="msg err" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <p class="link">
+    New user?
+    <a routerLink="/register">Register</a>
+  </p>
+</div>

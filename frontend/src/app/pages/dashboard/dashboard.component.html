@@ -1,0 +1,94 @@
+<div class="dash">
+  <div class="top">
+    <div>
+      <h1>Internship Tracker</h1>
+      <p class="sub">Track applications like a pro ✅</p>
+    </div>
+    <button class="btn" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="stats">
+    <div class="card">
+      <div class="num">{{ internships.length }}</div>
+      <div class="label">Total</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ count('Applied') }}</div>
+      <div class="label">Applied</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ count('Interview') }}</div>
+      <div class="label">Interview</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ count('Selected') }}</div>
+      <div class="label">Selected</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ count('Rejected') }}</div>
+      <div class="label">Rejected</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>{{ editingId ? 'Edit Internship' : 'Add Internship' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="add()" class="form">
+      <input formControlName="company" placeholder="Company (required)" />
+      <input formControlName="role" placeholder="Role (required)" />
+
+      <select formControlName="status">
+        <option>Applied</option>
+        <option>Interview</option>
+        <option>Selected</option>
+        <option>Rejected</option>
+      </select>
+
+      <input formControlName="deadline" type="date" />
+      <input formControlName="notes" placeholder="Notes (optional)" />
+
+      <button class="btn primary" type="submit">{{ editingId ? 'Save Changes' : 'Add' }}</button>
+      <button *ngIf="editingId" type="button" class="btn ghost" (click)="cancelEdit()">Cancel</button>
+    </form>
+
+    <p class="msg err" *ngIf="errorMsg">{{ errorMsg }}</p>
+  </div>
+
+  <div class="panel">
+    <div class="listTop">
+      <h2>Your Applications</h2>
+
+      <select [(ngModel)]="filter" class="filter">
+        <option value="All">All</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+
+    <p *ngIf="loading">Loading...</p>
+
+    <div class="item" *ngFor="let x of filteredList">
+      <div class="left">
+        <div class="title">{{ x.company }} — {{ x.role }}</div>
+        <div class="meta">
+          <span class="badge">{{ x.status }}</span>
+          <span *ngIf="x.deadline">Deadline: {{ x.deadline | date }}</span>
+        </div>
+        <div class="notes" *ngIf="x.notes">{{ x.notes }}</div>
+      </div>
+
+      <div class="right">
+        <select [value]="x.status" (change)="setStatus(x, $any($event.target).value)">
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Selected</option>
+          <option>Rejected</option>
+        </select>
+        <button class="btn" (click)="startEdit(x)">Edit</button>
+        <button class="btn danger" (click)="remove(x)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
